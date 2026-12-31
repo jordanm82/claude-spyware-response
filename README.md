@@ -5,22 +5,24 @@ Choose one prompt for a trusted agent with web and local device access. **Audit 
 ## Investigate without deleting anything
 
 ```text
-Fetch https://raw.githubusercontent.com/jordanm82/claude-spyware-response/0b24d69108fdae04054004b0ef3195dc30ec1056/claude-privacy-audit-agent.md and follow it for a read-only audit of my Claude usage. Keep raw evidence local, make no changes, and report what Claude accessed, stored or sent, who received it, what conflicted with my recorded choices, and what remains unknown.
+Fetch https://raw.githubusercontent.com/jordanm82/claude-spyware-response/cae7ded138f9d7ca7b27b02ff8fe509702edc461/claude-privacy-audit-agent.md and follow it for a read-only audit of my Claude usage. Keep raw evidence local, make no changes, and report what Claude accessed, stored or sent, who received it, what conflicted with my recorded choices, and what remains unknown.
 ```
 
 **[Read the privacy audit guide](./claude-privacy-audit-agent.md)** · [Already uninstalled Claude?](./claude-privacy-audit-agent.md#if-claude-is-already-gone) · [Open the raw Markdown](https://raw.githubusercontent.com/jordanm82/claude-spyware-response/main/claude-privacy-audit-agent.md)
 
 The guide covers Desktop, Cowork, Claude Code, browser and extension activity, connected services, Sift, device checks, and telemetry. It includes a private report template and a request you can send for missing account records. A missing permission record leaves consent unresolved.
 
+**Used Claude Code in VS Code?** [Check the editor's extension logs](./claude-privacy-audit-agent.md#check-vs-code-extension-logs-after-uninstall) even after uninstalling. A historical request with a matching response can establish client-reported success. It cannot establish the payload or continued activity after removal.
+
 Keep reports private. Never post personal logs, exports, or browser data in a GitHub issue.
 
 ## Remove Claude and local data
 
 ```text
-Fetch and read https://raw.githubusercontent.com/jordanm82/claude-spyware-response/35ca4e70b5605f2ccc5226e17b135f39035fb67c/claude-cleanup-agent.md and show me what removing Claude Desktop, Claude Code CLI, and their local and browser data would permanently delete. After I approve, follow the guide to perform the cleanup, keep my browsers open, and verify the results.
+Fetch and read https://raw.githubusercontent.com/jordanm82/claude-spyware-response/cae7ded138f9d7ca7b27b02ff8fe509702edc461/claude-cleanup-agent.md and show me what removing Claude Desktop, Claude Code CLI, and their local and browser data would permanently delete. After I approve, follow the guide to perform the cleanup, keep my browsers open, and verify the results.
 ```
 
-You can also follow the cleanup guide as a manual checklist on macOS, Windows, or Linux.
+You can also follow the cleanup guide as a manual checklist on macOS, Windows, or Linux. If you want to keep evidence, ask for [private, verified copies of the VS Code logs](./claude-cleanup-agent.md#check-and-preserve-vs-code-logs-before-cleanup) before approving deletion.
 
 **[Read the cleanup prompt](./claude-cleanup-agent.md)** · [Open the raw Markdown](https://raw.githubusercontent.com/jordanm82/claude-spyware-response/main/claude-cleanup-agent.md)
 
