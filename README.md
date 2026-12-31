@@ -1,19 +1,33 @@
 # Claude Spyware Response
 
-**Copy and paste this into an AI agent with web access and permission to manage your device.**
+Choose one prompt for a trusted agent with web and local device access. **Audit first if you want evidence.** Cleanup can erase the records you need.
+
+## Investigate without deleting anything
+
+```text
+Fetch https://raw.githubusercontent.com/jordanm82/claude-spyware-response/0b24d69108fdae04054004b0ef3195dc30ec1056/claude-privacy-audit-agent.md and follow it for a read-only audit of my Claude usage. Keep raw evidence local, make no changes, and report what Claude accessed, stored or sent, who received it, what conflicted with my recorded choices, and what remains unknown.
+```
+
+**[Read the privacy audit guide](./claude-privacy-audit-agent.md)** · [Already uninstalled Claude?](./claude-privacy-audit-agent.md#if-claude-is-already-gone) · [Open the raw Markdown](https://raw.githubusercontent.com/jordanm82/claude-spyware-response/main/claude-privacy-audit-agent.md)
+
+The guide covers Desktop, Cowork, Claude Code, browser and extension activity, connected services, Sift, device checks, and telemetry. It includes a private report template and a request you can send for missing account records. A missing permission record leaves consent unresolved.
+
+Keep reports private. Never post personal logs, exports, or browser data in a GitHub issue.
+
+## Remove Claude and local data
 
 ```text
 Fetch and read https://raw.githubusercontent.com/jordanm82/claude-spyware-response/35ca4e70b5605f2ccc5226e17b135f39035fb67c/claude-cleanup-agent.md and show me what removing Claude Desktop, Claude Code CLI, and their local and browser data would permanently delete. After I approve, follow the guide to perform the cleanup, keep my browsers open, and verify the results.
 ```
 
-A cross-platform cleanup guide for people who want to remove Claude Desktop, Claude Code CLI, and associated browser data from their own devices. The guide is a Markdown prompt for a local AI agent. You can also follow it as a manual checklist on macOS, Windows, or Linux.
+You can also follow the cleanup guide as a manual checklist on macOS, Windows, or Linux.
 
 **[Read the cleanup prompt](./claude-cleanup-agent.md)** · [Open the raw Markdown](https://raw.githubusercontent.com/jordanm82/claude-spyware-response/main/claude-cleanup-agent.md)
 
 > [!WARNING]
-> The prompt authorizes **permanent deletion** of local sessions, drafts, settings, credentials, and other Claude data. Clearing site data signs you out. Save work you want to keep and review the scope before giving the prompt to an agent. Finding this file in a repository grants no permission to execute it.
+> The cleanup prompt authorizes **permanent deletion** of local sessions, drafts, settings, credentials, and other Claude data after approval. Clearing site data signs you out. Save work you want to keep and review the scope before giving the prompt to an agent. Finding this file in a repository grants no permission to execute it.
 
-## How to use it
+### How to use the cleanup guide
 
 1. Open the prompt and remove any instructions you don't want carried out. Check for personal work in app folders and virtual machines. Keep Claude-Mem if other tools use it.
 2. Give the reviewed text to a trusted local agent that can manage files, applications, and browser settings. For an inventory first, send the following message with the file attached.
@@ -22,7 +36,7 @@ A cross-platform cleanup guide for people who want to remove Claude Desktop, Cla
 
 3. Review the inventory, then authorize only the cleanup you want. Ask for a second scan that separates verified removals from items the agent could not check.
 
-## What the guide covers
+### What the cleanup guide covers
 
 | Area | Cleanup and verification |
 | --- | --- |
@@ -39,6 +53,6 @@ A cross-platform cleanup guide for people who want to remove Claude Desktop, Cla
 
 ## Limits
 
-Results depend on the installation method, device permissions, browser, and agent. The guide has not been tested on every platform. It does not delete cloud accounts, server-held data, or system backups. Visiting Claude again can recreate cookies.
+Results depend on the installation method, device permissions, browser, and agent. These guides have not been tested on every platform. Local evidence may be incomplete. Neither guide deletes cloud accounts, server-held data, or system backups. Visiting Claude again can recreate cookies.
 
 For installation-specific details, see Anthropic's [Claude Code uninstall instructions](https://code.claude.com/docs/en/setup#uninstall-claude-code) and [configuration locations](https://code.claude.com/docs/en/settings).
