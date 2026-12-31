@@ -1,5 +1,11 @@
 # Claude Spyware Response
 
+**Copy and paste this into an AI agent with web access and permission to manage your device.**
+
+```text
+Fetch and read https://raw.githubusercontent.com/jordanm82/claude-spyware-response/35ca4e70b5605f2ccc5226e17b135f39035fb67c/claude-cleanup-agent.md and show me what removing Claude Desktop, Claude Code CLI, and their local and browser data would permanently delete. After I approve, follow the guide to perform the cleanup, keep my browsers open, and verify the results.
+```
+
 A cross-platform cleanup guide for people who want to remove Claude Desktop, Claude Code CLI, and associated browser data from their own devices. The guide is a Markdown prompt for a local AI agent. You can also follow it as a manual checklist on macOS, Windows, or Linux.
 
 **[Read the cleanup prompt](./claude-cleanup-agent.md)** · [Open the raw Markdown](https://raw.githubusercontent.com/jordanm82/claude-spyware-response/main/claude-cleanup-agent.md)
