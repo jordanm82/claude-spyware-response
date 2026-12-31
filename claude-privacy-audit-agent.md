@@ -31,6 +31,26 @@ Use each source only for the questions it can answer. For each, mark **checked**
 
 [Claude Code's session documentation](https://code.claude.com/docs/en/how-claude-code-works) describes local JSONL files under `~/.claude/projects/`. These can contain complete conversations and tool results. Use a local parser that emits only approved event types, dates, counts and coarse categories. Check [settings precedence](https://code.claude.com/docs/en/settings) before attributing an action to a user preference.
 
+### Check VS Code extension logs after uninstall
+
+Check the editor's own log tree even if the extension, Desktop and `~/.claude` are gone. VS Code can retain logs in dated window folders. [A public issue shows the extension log path](https://github.com/anthropics/claude-code/issues/31087). [Anthropic's uninstall notes](https://code.claude.com/docs/en/vs-code-troubleshooting#remove-data-after-you-uninstall-the-vs-code-extension) also identify settings and session storage that can remain.
+
+| Platform | Typical VS Code log root |
+| --- | --- |
+| macOS | `~/Library/Application Support/Code/logs/` |
+| Windows | `%APPDATA%\Code\logs\` |
+| Linux | `$XDG_CONFIG_HOME/Code/logs/` or `~/.config/Code/logs/` |
+
+1. Resolve the current user's actual VS Code data directory. Account for Insiders, portable installs and custom `--user-data-dir` locations. Keep remote hosts and other users outside scope. Do not start the editor to find a path.
+2. Under each dated session, look for `window*/exthost/Anthropic.claude-code/Claude VSCode.log` and rotated copies. Match the extension ID case-insensitively. Where layouts differ, inspect only confirmed Claude extension output channels. Exclude unrelated extensions and shared editor logs. Start with file counts, sizes and date ranges. File modification time can differ from event time.
+3. With the user's separate approval for deeper inspection, filter locally for event categories and status codes. Never print raw lines. Look for HTTP telemetry events directed to the exact host `api.anthropic.com` and a route such as `/api/event_logging/v2/batch`. Exclude URL mentions in pasted text, exceptions or configuration. Distinguish model requests, tool activity and background telemetry.
+4. Pair a POST with its response in the same session and logging channel. Prefer a request ID. If none exists, compare timestamps, logged duration and any competing requests. Leave ambiguous matches unresolved. Normalize time zones only when known. Count unique requests, retries and responses separately.
+5. Report a matching HTTP 200 as **client-reported success**. A nearby local event or title field does not establish the outgoing payload. Keep OpenTelemetry exporter settings, organization metrics controls and first-party event logging separate. Only flag a conflict when a dated choice applied to that channel and request. Compare event dates with uninstall dates before drawing conclusions about continued activity.
+
+The [extension endpoint report](https://github.com/anthropics/claude-code/issues/103435) and [independent CLI log analysis](https://www.aliasrobotics.com/news/umber-finch-claude-desktop-mac-forensics.php) provide context. Neither establishes what happened on the audited device.
+
+For this read-only audit, **do not copy or delete logs**. If the user separately requests evidence preservation, follow the preservation checks in the cleanup guide before any removal. Keep the evidence private.
+
 ## 3. Trace the data, purpose and recipient
 
 Check each category below. Describe the narrowest supported fact. For example, a file path in an index, a successful file read and a file upload are three different events.
@@ -84,7 +104,7 @@ Evaluate optional cookies, fraud prevention, model improvement, inference, feedb
 
 ### If Claude is already gone
 
-Start with the cleanup date and any redacted inventory or removal report. Mark deleted sources as **removed**. Check remaining profiles, existing network and OS logs, prior consent receipts, account exports and authorized service records. Avoid restoring backups, recovering deleted files or generating fresh Claude traffic. A previously documented cookie or cache hit is historical evidence only to the level originally recorded. Missing evidence after deletion cannot establish that an event never happened.
+Start with the cleanup date and any redacted inventory or removal report. Mark deleted sources as **removed**. [Check VS Code's surviving extension logs](#check-vs-code-extension-logs-after-uninstall), remaining profiles, existing network and OS logs, prior consent receipts, account exports and authorized service records. Avoid restoring backups, recovering deleted files or generating fresh Claude traffic. A previously documented cookie or cache hit is historical evidence only to the level originally recorded. Missing evidence after deletion cannot establish that an event never happened.
 
 ## 5. Return a private report
 

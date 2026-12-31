@@ -10,6 +10,14 @@ Keep my browsers running and existing tabs open. Do not browse, reload or close 
 
 Preserve my projects, worktrees, documents, shared skills, SDKs, shared API keys, unrelated extensions, shell history and other applications. Leave project files such as `CLAUDE.md`, `.claude/` and `.mcp.json` alone. Do not touch other users, remote systems, system backups, cloud accounts, subscriptions or server-side data. Report shared or managed installations before making changes that affect anyone else.
 
+### Check and preserve VS Code logs before cleanup
+
+VS Code may retain logs after an extension is uninstalled. Check the user's editor log roots before starting VS Code or deleting anything. Look under `~/Library/Application Support/Code/logs/` on macOS, `%APPDATA%\Code\logs\` on Windows, and `$XDG_CONFIG_HOME/Code/logs/` or `~/.config/Code/logs/` on Linux. Resolve custom, portable and Insiders data directories separately.
+
+- Check dated sessions for `window*/exthost/Anthropic.claude-code/Claude VSCode.log` and rotated copies. Verify the official extension ID case-insensitively. The [audit guide](./claude-privacy-audit-agent.md#check-vs-code-extension-logs-after-uninstall) explains how to interpret these records.
+- Include these logs in the deletion preview. If the user wants evidence, **preserve it before removal**. Create a user-private folder outside editor storage, synced folders, repositories and cleanup targets. Copy only verified Claude logs with their relative paths. Record source timestamps, sizes and SHA-256 hashes. Compare every copy byte for byte, independently verify the checksums and restrict access to the owner. Never upload evidence, manifests or raw logs.
+- Skip active, changed or unverified files. Stop removal of any source whose requested copy is missing or fails verification. If deletion is approved, remove only the confirmed source logs and their now-empty dedicated folders. Never delete the editor's entire log tree, shared databases, projects or preserved evidence. Check the copies again after cleanup.
+
 ## 1. Inventory and uninstall
 
 - Check running processes, startup entries, installed apps, official browser and editor extensions, package managers, shell aliases, PATH and version managers. Find duplicate binaries, old versions, wrappers and bundled copies. Identify the owner of each item before deleting it. A filename match alone is insufficient.
